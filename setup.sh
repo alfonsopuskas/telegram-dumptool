@@ -8,24 +8,22 @@ echo "📦 Telegram DumpTool - Установка"
 echo "================================"
 echo ""
 
-# Проверяем Python
-if ! command -v python3 &> /dev/null; then
-    echo "❌ Python3 не найден. Установите Python 3.8+"
-    exit 1
+# Проверяем uv
+if ! command -v uv &> /dev/null; then
+    echo "📥 uv не найден. Устанавливаю..."
+    curl -LsSf https://astral.sh/uv/install.sh | sh
+    # Добавляем uv в PATH для текущей сессии
+    export PATH="$HOME/.local/bin:$PATH"
 fi
 
-echo "✅ Python найден: $(python3 --version)"
+echo "✅ uv найден: $(uv --version)"
 
-# Создаём виртуальное окружение
-if [ ! -d ".venv" ]; then
-    echo "📁 Создаю виртуальное окружение..."
-    python3 -m venv .venv
-fi
+# Создаём виртуальное окружение и устанавливаем зависимости
+echo "📁 Создаю виртуальное окружение..."
+uv venv .venv
 
-# Активируем и устанавливаем зависимости
 echo "📥 Устанавливаю зависимости..."
-source .venv/bin/activate
-pip install -q -r requirements.txt
+uv pip install -r requirements.txt
 
 # Проверяем .env файл
 if [ ! -f ".env" ]; then
@@ -65,4 +63,4 @@ echo ""
 
 # Загружаем переменные из .env и запускаем
 export $(grep -v '^#' .env | xargs)
-python tg_audit.py
+uv run python tg_audit.py

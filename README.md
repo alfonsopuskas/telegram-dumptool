@@ -13,12 +13,14 @@ Python-утилита для выгрузки сообщений из Telegram-�
 
 ```bash
 # Клонировать
-git clone https://github.com/alfonsopuskas/telegram-dumptoo.git
-cd telegram-dumptoo
+git clone https://github.com/alfonsopuskas/telegram-dumptool.git
+cd telegram-dumptool
 
-# Установить и запустить
+# Установить и запустить (uv установится автоматически)
 ./setup.sh
 ```
+
+> **Note**: Проект использует [uv](https://github.com/astral-sh/uv) — быстрый менеджер пакетов для Python. Если uv не установлен, скрипт установит его автоматически.
 
 ## Получение API-ключей
 
