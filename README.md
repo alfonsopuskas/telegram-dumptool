@@ -20,8 +20,6 @@ cd telegram-dumptool
 ./setup.sh
 ```
 
-> **Note**: Проект использует [uv](https://github.com/astral-sh/uv) — быстрый менеджер пакетов для Python. Если uv не установлен, скрипт установит его автоматически.
-
 ## Получение API-ключей
 
 1. Откройте [my.telegram.org](https://my.telegram.org)
